@@ -119,12 +119,11 @@ def player(v, vertical=False):
     vid = v["id"]
     title = html.escape(clean_title(v["title"]))
     cls = "player vertical" if vertical else "player"
+    src = f"https://www.youtube-nocookie.com/embed/{vid}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
     return (
-        f'<button class="{cls}" data-id="{vid}" aria-label="Přehrát: {title}">'
-        + (f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">' if vertical else
-           f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" loading="lazy" '
-           f'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{vid}/hqdefault.jpg\'">')
-        + f'<span class="play" aria-hidden="true"></span></button>'
+        f'<div class="{cls}"><iframe data-id="{vid}" src="{src}" title="{title}" loading="lazy" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
     )
 
 
